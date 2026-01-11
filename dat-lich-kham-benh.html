@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Đăng Ký Khám Bệnh</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f0f8ff;
+        }
+
+        .container {
+            width: 480px;
+            margin: 40px auto;
+            background: #ffffff;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.2);
+        }
+
+        h2 {
+            text-align: center;
+            color: #0077cc;
+        }
+
+        label {
+            font-weight: bold;
+            margin-top: 10px;
+            display: block;
+        }
+
+        .required {
+            color: red;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 8px;
+            margin-top: 5px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+        }
+
+        .note {
+            font-size: 13px;
+            color: #555;
+            font-style: italic;
+        }
+
+        button {
+            width: 100%;
+            margin-top: 20px;
+            padding: 10px;
+            background-color: #0077cc;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #005fa3;
+        }
+
+        .message {
+            margin-top: 15px;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        .success {
+            color: green;
+        }
+
+        .error {
+            color: red;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>ĐĂNG KÝ KHÁM BỆNH</h2>
+
+    <!-- Họ tên -->
+    <label>Họ & Tên <span class="required">*</span></label>
+    <input type="text" id="hoten" placeholder="Nhập họ và tên">
+    <div class="note">Ví dụ: Nguyễn Văn A</div>
+
+    <!-- Giới tính -->
+    <label>Giới Tính <span class="required">*</span></label>
+    <select id="gioitinh">
+        <option value="">-- Chọn giới tính --</option>
+        <option>Nam</option>
+        <option>Nữ</option>
+        <option>Khác</option>
+    </select>
+
+    <!-- Năm sinh -->
+    <label>Năm Sinh <span class="required">*</span></label>
+    <input type="number" id="namsinh" placeholder="Nhập năm sinh">
+
+    <!-- Quê quán -->
+    <label>Quê Quán <span class="required">*</span></label>
+    <input type="text" id="quequan" placeholder="Nhập quê quán">
+    <div class="note">Định dạng: tỉnh-huyện(hoặc xã) ví dụ: Bắc Ninh - Chũ</div>
+
+    <!-- Số điện thoại -->
+    <label>Số Điện Thoại <span class="required">*</span></label>
+    <input type="text" id="sdt" placeholder="Ví dụ: +84987654321">
+    <div class="note">Định dạng: +84xxxxxxxxx hoặc đủ 10 chữ số đúng với số của Việt Nam</div>
+
+    <!-- Ngày khám -->
+    <label>Ngày Đặt Lịch Khám <span class="required">*</span></label>
+    <input type="date" id="ngaykham">
+
+    <!-- Khoa -->
+    <label>Khoa Khám <span class="required">*</span></label>
+    <select id="khoa">
+        <option value="">-- Chọn khoa --</option>
+        <option>Tai Mũi Họng</option>
+        <option>Da Liễu</option>
+        <option>Nha Khoa</option>
+        <option>Khoa Nhi</option>
+        <option>Khoa Sản</option>
+    </select>
+
+    <button onclick="datLich()">Đặt Lịch Khám</button>
+
+    <div id="thongbao" class="message"></div>
+</div>
+
+<script>
+function datLich() {
+    let hoten = document.getElementById("hoten").value.trim();
+    let gioitinh = document.getElementById("gioitinh").value;
+    let namsinh = document.getElementById("namsinh").value;
+    let quequan = document.getElementById("quequan").value.trim();
+    let sdt = document.getElementById("sdt").value.trim();
+    let ngaykham = document.getElementById("ngaykham").value;
+    let khoa = document.getElementById("khoa").value;
+    let thongbao = document.getElementById("thongbao");
+
+    // Regex thực tế
+    let hotenRegex = /^[A-Za-zÀ-ỹ]+(\s[A-Za-zÀ-ỹ]+)+$/;
+    let sdtRegex = /^(\+84[0-9]{9}|0[0-9]{9})$/;
+    let quequanRegex = /^[A-Za-zÀ-ỹ]+(\s[A-Za-zÀ-ỹ]+)*\s-\s[A-Za-zÀ-ỹ]+(\s[A-Za-zÀ-ỹ]+)*$/;
+
+
+    let namHienTai = new Date().getFullYear();
+
+    let ngayHienTai = new Date();
+    ngayHienTai.setHours(0, 0, 0, 0); // reset giờ để so sánh chính xác
+
+    let ngayDat = new Date(ngaykham);
+
+    if (hoten === "") {
+        thongbao.innerHTML = "❌ Vui lòng nhập họ & tên.";
+        thongbao.className = "message error";
+        return;
+    }
+
+    if (!hotenRegex.test(hoten)) {
+        thongbao.innerHTML = "❌ Họ tên không đúng định dạng.";
+        thongbao.className = "message error";
+        return;
+    }
+
+    if (gioitinh === "") {
+        thongbao.innerHTML = "❌ Vui lòng chọn giới tính.";
+        thongbao.className = "message error";
+        return;
+    }
+
+    if(namsinh === ""){
+        thongbao.innerHTML = "❌ Vui lòng nhập năm sinh.";
+        thongbao.className = "message error";
+        return;
+    }
+
+    if (namsinh === "" || namsinh < 0 || namsinh > namHienTai) {
+        thongbao.innerHTML = "❌ Năm sinh không hợp lệ.";
+        thongbao.className = "message error";
+        return;
+    }
+
+    if (quequan === "") {
+        thongbao.innerHTML = "❌ Vui lòng điền quê quán.";
+        thongbao.className = "message error";
+        return;
+    }
+
+    if (!quequanRegex.test(quequan)) {
+        thongbao.innerHTML = "❌ Quê quán phải có dạng: Tỉnh - Huyện (hoặc Xã). Ví dụ: Bắc Giang - Chũ.";
+        thongbao.className = "message error";
+        return;
+    }
+
+    if (sdt === "") {
+        thongbao.innerHTML = "❌ Vui lòng nhập số điện thoại.";
+        thongbao.className = "message error";
+        return;
+    }
+
+    if (!sdtRegex.test(sdt)) {
+        thongbao.innerHTML = "❌ Số điện thoại phải có dạng +84xxxxxxxxx hoặc đủ 10 chữ số đúng số Việt Nam.";
+        thongbao.className = "message error";
+        return;
+    }
+
+    if (ngaykham === "") {
+        thongbao.innerHTML = "❌ Vui lòng chọn ngày khám.";
+        thongbao.className = "message error";
+        return;
+    }
+
+    if (ngayDat < ngayHienTai) {
+        thongbao.innerHTML = "❌ Ngày đặt lịch không hợp lệ (không được chọn ngày trong quá khứ).";
+        thongbao.className = "message error";
+        return;
+    }
+
+    if (khoa === "") {
+        thongbao.innerHTML = "❌ Vui lòng chọn khoa khám.";
+        thongbao.className = "message error";
+        return;
+    }
+
+    thongbao.innerHTML = "✅ Đặt lịch khám thành công!";
+    thongbao.className = "message success";
+}
+</script>
+
+</body>
+</html>
