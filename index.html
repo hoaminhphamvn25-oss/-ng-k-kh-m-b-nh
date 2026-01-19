@@ -145,7 +145,7 @@ function datLich() {
     // Regex thực tế
     let hotenRegex = /^[A-Za-zÀ-ỹ]+(\s[A-Za-zÀ-ỹ]+)+$/;
     let sdtRegex = /^(\+84[0-9]{9}|0[0-9]{9})$/;
-    let quequanRegex = /^[A-Za-zÀ-ỹ]+(\s[A-Za-zÀ-ỹ]+)*\s-\s[A-Za-zÀ-ỹ]+(\s[A-Za-zÀ-ỹ]+)*$/;
+    let quequanRegex = /^[A-Za-zÀ-ỹ]+(\s[A-Za-zÀ-ỹ]+)*\s-\s[A-Za-zÀ-ỹ]+(\s[A-Za-zÀ-ỹ]+)*(\s[0-9]+)?$/;
 
 
     let namHienTai = new Date().getFullYear();
@@ -234,3 +234,4 @@ function datLich() {
 
 </body>
 </html>
+
